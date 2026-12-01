@@ -1,0 +1,16 @@
+{
+  "name": "university-did-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "University Decentralized Identity (DID) System: issuer, wallet and verifier on a local blockchain",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "demo": "npm --prefix backend run db:demo",
+    "test": "npm --prefix contracts test && npm --prefix backend test && npm --prefix frontend test",
+    "e2e": "npm --prefix e2e test",
+    "e2e:install": "npm --prefix e2e install && npm --prefix e2e run install:browsers",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  }
+}

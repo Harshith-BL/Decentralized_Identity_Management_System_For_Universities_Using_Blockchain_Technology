@@ -1,0 +1,39 @@
+{
+  "name": "university-did-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:admin": "vite admin --port 5173 --strictPort",
+    "build:admin": "vite build admin",
+    "typecheck": "tsc --noEmit",
+    "dev:wallet": "vite wallet --port 5174 --strictPort",
+    "build:wallet": "vite build wallet",
+    "test": "vitest run",
+    "dev:verifier": "vite verifier --port 5175 --strictPort",
+    "build:verifier": "vite build verifier"
+  },
+  "dependencies": {
+    "did-jwt": "^8.0.18",
+    "did-jwt-vc": "^4.0.16",
+    "ethers": "^6.13.2",
+    "jspdf": "^2.5.2",
+    "jsqr": "^1.4.0",
+    "qrcode.react": "^4.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.8",
+    "vitest": "^2.1.9"
+  }
+}

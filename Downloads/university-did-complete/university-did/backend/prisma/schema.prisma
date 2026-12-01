@@ -1,0 +1,80 @@
+// University-side records ONLY. The credential itself is never stored here after delivery.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+}
+
+model Student {
+  id               String   @id @default(uuid())
+  enrollmentNumber String   @unique
+  fullName         String
+  email            String   @unique
+  program          String
+  department       String
+  admissionYear    Int
+  graduationYear   Int?
+  cgpa             Float
+  did              String?  @unique
+  didLinkedAt      DateTime?
+  createdAt        DateTime @default(now())
+
+  credentials IssuedCredential[]
+  otps        OtpChallenge[]
+}
+
+model OtpChallenge {
+  id        String   @id @default(uuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  did       String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  consumed  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([studentId])
+}
+
+// Log of what was issued: hash + metadata only. NOT the credential contents or JWT.
+model IssuedCredential {
+  id             String    @id @default(uuid())
+  studentId      String
+  student        Student   @relation(fields: [studentId], references: [id])
+  type           String
+  credentialHash String    @unique
+  issuerDid      String
+  issuedAt       DateTime  @default(now())
+  expiresAt      DateTime?
+  anchorTxHash   String
+  revoked        Boolean   @default(false)
+  revokedAt      DateTime?
+  revokeReason   String?
+  revokeTxHash   String?
+
+  @@index([studentId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorEmail String
+  action     String
+  entityType String
+  entityId   String
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

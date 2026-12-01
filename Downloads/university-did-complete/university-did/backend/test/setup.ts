@@ -1,0 +1,9 @@
+process.env.JWT_SECRET = "test-secret-test-secret-123456";
+process.env.UNIVERSITY_PRIVATE_KEY = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
+process.env.DID_NETWORK = "hardhat";
+process.env.DEV_EXPOSE_OTP = "true";
+process.env.NODE_ENV = "test";
+process.env.DID_REGISTRY_ADDRESS = "0x0000000000000000000000000000000000000001";
+process.env.TRUSTED_ISSUER_REGISTRY_ADDRESS = "0x0000000000000000000000000000000000000002";
+process.env.REVOCATION_REGISTRY_ADDRESS = "0x0000000000000000000000000000000000000003";
+process.env.RPC_URL = "http://127.0.0.1:59999"; // nothing listens here on purpose
